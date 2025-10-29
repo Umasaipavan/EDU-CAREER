@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduCareer Pro - Advanced Learning & Career Platform</title>
+  <style>
+    /* --- GLOBAL STYLES --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --primary: #3b82f6;
+      --secondary: #8b5cf6;
+      --accent: #06b6d4;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --dark: #1f2937;
+      --light: #f8fafc;
+    }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      line-height: 1.6;
+      color: #1f2937;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23dots)"/></svg>');
+      z-index: -1;
+    }
+
+    /* --- NAVIGATION --- */
+    .navbar {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 1rem 0;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .navbar.scrolled {
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 2rem;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 800;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: all 0.3s ease;
+    }
+
+    .navbar.scrolled .logo {
+      color: var(--primary);
+    }
+
+    .logo::before {
+      content: "🚀";
+      font-size: 2.5rem;
+      animation: bounce 2s infinite;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2.5rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      position: relative;
+      padding: 0.5rem 1rem;
+      border-radius: 25px;
+    }
+
+    .navbar.scrolled .nav-links a {
+      color: var(--dark);
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    /* HERO SECTION */
+    .hero {
+      margin-top: 100px;
+      padding: 6rem 0;
+      text-align: center;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 900;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, #fff 0%, #e0e7ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeInUp 1s ease;
+    }
+
+    .hero p {
+      font-size: 1.4rem;
+      margin-bottom: 3rem;
+      opacity: 0.95;
+      animation: fadeInUp 1s ease 0.2s both;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-top: 4rem;
+      animation: fadeInUp 1s ease 0.4s both;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 2rem;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 900;
+      color: #fbbf24;
+      display: block;
+    }
+
+    /* SEARCH SECTION */
+    .search-section {
+      background: white;
+      padding: 4rem 0;
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.1);
+      position: relative;
+      z-index: 2;
+    }
+
+    .search-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .search-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .search-header h2 {
+      font-size: 2.5rem;
+      color: var(--dark);
+      margin-bottom: 1rem;
+    }
+
+    .search-form {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr auto;
+      gap: 1.5rem;
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      padding: 2rem;
+      border-radius: 25px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+      border: 1px solid #e2e8f0;
+    }
+
+    .search-input, .search-select {
+      padding: 1.25rem 1.75rem;
+      border: 2px solid transparent;
+      border-radius: 15px;
+      font-size: 1rem;
+      background: white;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .search-input:focus, .search-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .search-btn {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: white;
+      border: none;
+      padding: 1.25rem 2.5rem;
+      border-radius: 15px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+    }
+
+    .search-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(59, 130, 246, 0.4);
+    }
+
+    /* FILTERING TABS */
+    .filter-tabs {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      padding: 0.75rem 1.5rem;
+      border: 2px solid #e5e7eb;
+      background: white;
+      color: #6b7280;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+
+    .filter-tab.active, .filter-tab:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    /* JOB LISTINGS */
+    .job-listings {
+      padding: 5rem 0;
+      background: var(--light);
+    }
+
+    .listings-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .listings-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .listings-header h2 {
+      font-size: 3rem;
+      color: var(--dark);
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    .job-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .job-card {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+      border-left: 5px solid var(--primary);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .job-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.05), transparent);
+      transition: right 0.6s ease;
+    }
+
+    .job-card:hover::before {
+      right: 100%;
+    }
+
+    .job-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+    }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+
+    .job-badge {
+      background: linear-gradient(135deg, var(--success), var(--accent));
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .job-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--dark);
+    }
+
+    .job-company {
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .job-meta {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .job-meta span {
+      background: #f1f5f9;
+      padding: 0.4rem 0.8rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    .job-description {
+      font-size: 1rem;
+      margin-bottom: 2rem;
+      color: #4b5563;
+      line-height: 1.7;
+    }
+
+    .job-actions {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .apply-btn, .save-btn {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.95rem;
+    }
+
+    .apply-btn {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      flex: 1;
+    }
+
+    .save-btn {
+      background: #f1f5f9;
+      color: var(--dark);
+    }
+
+    .apply-btn:hover, .save-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* ENHANCED SECTIONS */
+    .enhanced-section {
+      padding: 6rem 0;
+      background: white;
+      position: relative;
+    }
+
+    .section-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 3rem;
+      color: var(--dark);
+      margin-bottom: 1rem;
+      font-weight: 900;
+    }
+
+    .section-subtitle {
+      font-size: 1.2rem;
+      color: #6b7280;
+      margin-bottom: 4rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.5rem;
+      margin-top: 4rem;
+    }
+
+    .feature-card {
+      background: linear-gradient(135deg, #f8fafc 0%, white 100%);
+      padding: 3rem 2rem;
+      border-radius: 25px;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.08);
+      border: 1px solid #f1f5f9;
+      transition: all 0.4s ease;
+      text-align: center;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.12);
+    }
+
+    .feature-icon {
+      font-size: 4rem;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .feature-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--dark);
+      font-weight: 700;
+    }
+
+    /* MODAL */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(10px);
+    }
+
+    .modal-content {
+      background: white;
+      margin: 5% auto;
+      padding: 3rem;
+      border-radius: 25px;
+      width: 90%;
+      max-width: 600px;
+      position: relative;
+      animation: modalSlide 0.4s ease;
+    }
+
+    .close {
+      position: absolute;
+      right: 2rem;
+      top: 2rem;
+      font-size: 2rem;
+      cursor: pointer;
+      color: #999;
+    }
+
+    /* NOTIFICATIONS */
+    .notification {
+      position: fixed;
+      top: 100px;
+      right: 2rem;
+      background: var(--success);
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 15px;
+      z-index: 10001;
+      transform: translateX(400px);
+      transition: transform 0.4s ease;
+    }
+
+    .notification.show {
+      transform: translateX(0);
+    }
+
+    /* LOADING ANIMATION */
+    .loading {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 1s ease-in-out infinite;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+      }
+      40% {
+        transform: translateY(-10px);
+      }
+      60% {
+        transform: translateY(-5px);
+      }
+    }
+
+    @keyframes modalSlide {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .search-form {
+        grid-template-columns: 1fr;
+      }
+      
+      .nav-links {
+        display: none;
+      }
+      
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .job-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* UTILITIES */
+    .hidden {
+      display: none;
+    }
+
+    .fade-in {
+      animation: fadeInUp 0.6s ease;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="logo">EduCareer Pro</div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#jobs">Jobs</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#mentorship">Mentorship</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Shape Your Future Today</h1>
+      <p>Join 50,000+ students and professionals advancing their careers with AI-powered learning, expert mentorship, and exclusive job opportunities.</p>
+      
+      <div class="hero-stats">
+        <div class="stat-card">
+          <span class="stat-number">50K+</span>
+          <span>Active Learners</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">2.5K+</span>
+          <span>Job Placements</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">95%</span>
+          <span>Success Rate</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">500+</span>
+          <span>Partner Companies</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search Section -->
+  <section class="search-section">
+    <div class="search-container">
+      <div class="search-header">
+        <h2>Find Your Dream Job</h2>
+        <p>Discover opportunities tailored to your skills and aspirations</p>
+      </div>
+      
+      <form class="search-form" id="searchForm">
+        <input type="text" class="search-input" placeholder="Job title, skills, or company" id="keywordInput" />
+        <select class="search-select" id="categorySelect">
+          <option value="">All Categories</option>
+          <option value="tech">Technology</option>
+          <option value="marketing">Marketing</option>
+          <option value="design">Design</option>
+          <option value="finance">Finance</option>
+          <option value="healthcare">Healthcare</option>
+        </select>
+        <select class="search-select" id="locationSelect">
+          <option value="">All Locations</option>
+          <option value="remote">Remote</option>
+          <option value="newyork">New York</option>
+          <option value="sf">San Francisco</option>
+          <option value="london">London</option>
+          <option value="bangalore">Bangalore</option>
+        </select>
+        <button type="submit" class="search-btn">
+          <span class="search-text">Search Jobs</span>
+          <div class="loading hidden"></div>
+        </button>
+      </form>
+
+      <div class="filter-tabs">
+        <div class="filter-tab active" data-filter="all">All Jobs</div>
+        <div class="filter-tab" data-filter="remote">Remote</div>
+        <div class="filter-tab" data-filter="fulltime">Full-time</div>
+        <div class="filter-tab" data-filter="parttime">Part-time</div>
+        <div class="filter-tab" data-filter="internship">Internships</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Job Listings -->
+  <section class="job-listings" id="jobs">
+    <div class="listings-container">
+      <div class="listings-header">
+        <h2>Latest Opportunities</h2>
+        <p>Handpicked jobs from top companies worldwide</p>
+      </div>
+      
+      <div class="job-grid" id="jobGrid">
+        <!-- Jobs will be dynamically inserted here -->
+      </div>
+      
+      <div style="text-align: center; margin-top: 3rem;">
+        <button id="loadMoreBtn" class="apply-btn" style="padding: 1rem 3rem;">Load More Jobs</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses Section -->
+  <section class="enhanced-section" id="courses">
+    <div class="section-container">
+      <h2 class="section-title">Master In-Demand Skills</h2>
+      <p class="section-subtitle">Learn from industry experts with hands-on projects and real-world applications</p>
+      
+      <div class="features-grid">
+        <div class="feature-card">
+          <span class="feature-icon">🚀</span>
+          <h3>Full-Stack Development</h3>
+          <p>Master modern web technologies including React, Node.js, and cloud deployment with 6-month intensive bootcamp.</p>
+          <div style="margin-top: 1.5rem;">
+            <button class="apply-btn">Enroll Now </button>
+          </div>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">📊</span>
+          <h3>Data Science & AI</h3>
+          <p>Dive deep into machine learning, data analysis, and AI applications with Python and TensorFlow.</p>
+          <div style="margin-top: 1.5rem;">
+            <button class="apply-btn">Enroll Now </button>
+          </div>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🎨</span>
+          <h3>UI/UX Design</h3>
+          <p>Create stunning user experiences with Figma, Adobe Creative Suite, and design thinking methodology.</p>
+          <div style="margin-top: 1.5rem;">
+            <button class="apply-btn">Enroll Now </button>
+          </div>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">📱</span>
+          <h3>Mobile App Development</h3>
+          <p>Build native iOS and Android apps using React Native and Flutter with deployment strategies.</p>
+          <div style="margin-top: 1.5rem;">
+            <button class="apply-btn">Enroll Now </button>
+          </div>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">💼</span>
+          <h3>Digital Marketing</h3>
+          <p>Master SEO, social media marketing, Google Ads, and analytics to grow any business online.</p>
+          <div style="margin-top: 1.5rem;">
+            <button class="apply-btn">Enroll Now </button>
+          </div>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🔐</span>
+          <h3>Cybersecurity</h3>
+          <p>Learn ethical hacking, network security, and risk management to protect digital assets.</p>
+          <div style="margin-top: 1.5rem;">
+            <button class="apply-btn">Enroll Now </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mentorship Section -->
+  <section class="enhanced-section" id="mentorship" style="background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);">
+    <div class="section-container">
+      <h2 class="section-title">Learn from Industry Leaders</h2>
+      <p class="section-subtitle">Get personalized guidance from professionals at top tech companies</p>
+      
+      <div class="features-grid">
+        <div class="feature-card">
+          <span class="feature-icon">👩‍💼</span>
+          <h3>Akhil</h3>
+          <p><strong>Senior ML Engineer @ Google</strong><br>
+          PhD in Computer Science, 8+ years in AI/ML, published researcher. Specializes in deep learning and computer vision.</p>
+          <div style="margin-top: 1.5rem;">
+            <button class="apply-btn">Book Session </button>
+          </div>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">👨‍💼</span>
+          <h3>Sriram</h3>
+          <p><strong>Principal Product Manager @ Microsoft</strong><br>
+          10+ years in product strategy, launched 5+ successful products. Expert in agile methodologies and user research.</p>
+          <div style="margin-top: 1.5rem;">
+            <button class="apply-btn">Book Session </button>
+          </div>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">👩‍🔬</span>
+          <h3>Sailu</h3>
+          <p><strong>Staff Software Engineer @ Amazon</strong><br>
+          Backend architecture specialist, cloud computing expert. Led teams of 20+ engineers on distributed systems.</p>
+          <div style="margin-top: 1.5rem;">
+            <button class="apply-btn">Book Session </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="enhanced-section" id="contact">
+    <div class="section-container">
+      <h2 class="section-title">Get in Touch</h2>
+      <p class="section-subtitle">Have questions? We're here to help you succeed</p>
+      
+      <form id="contactForm" style="max-width:700px; margin:auto; text-align:left;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+          <input type="text" placeholder="Your Name" required style="padding:1.5rem; border-radius:15px; border:2px solid #e5e7eb; font-size: 1rem;">
+          <input type="email" placeholder="Your Email" required style="padding:1.5rem; border-radius:15px; border:2px solid #e5e7eb; font-size: 1rem;">
+        </div>
+        <select required style="width:100%; padding:1.5rem; margin-bottom:1rem; border-radius:15px; border:2px solid #e5e7eb; font-size: 1rem;">
+          <option value="">Select Topic</option>
+          <option value="courses">Course Information</option>
+          <option value="mentorship">Mentorship Program</option>
+          <option value="jobs">Job Opportunities</option>
+          <option value="partnership">Partnership</option>
+          <option value="other">Other</option>
+        </select>
+        <textarea placeholder="Your Message" rows="6" required style="width:100%; padding:1.5rem; margin-bottom:2rem; border-radius:15px; border:2px solid #e5e7eb; font-size: 1rem; resize: vertical;"></textarea>
+        <button type="submit" class="apply-btn" style="width:100%; padding: 1.5rem; font-size: 1.1rem;">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Application Modal -->
+  <div id="applicationModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2 style="margin-bottom: 2rem; color: var(--primary);">Quick Apply</h2>
+      <form id="quickApplyForm">
+        <input type="text" placeholder="Full Name" required style="width:100%; padding:1rem; margin-bottom:1rem; border-radius:10px; border:1px solid #ccc;">
+        <input type="email" placeholder="Email Address" required style="width:100%; padding:1rem; margin-bottom:1rem; border-radius:10px; border:1px solid #ccc;">
+        <input type="tel" placeholder="Phone Number" required style="
